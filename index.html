@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive kalimba thumb piano — tap metal tines, hear warm tones, watch ripples dance">
+  <title>Ripple — kalimba</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Ripple</h1>
+      <p class="subtitle">kalimba</p>
+    </header>
+
+    <main>
+      <div id="kalimba-wrapper">
+        <div id="kalimba-board">
+          <canvas id="particle-canvas" aria-hidden="true"></canvas>
+          <div id="tines-container"></div>
+          <div class="bridge"></div>
+          <div class="sound-hole-row">
+            <span class="hole"></span>
+            <span class="hole"></span>
+            <span class="hole"></span>
+            <span class="hole"></span>
+            <span class="hole"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="controls">
+        <div class="ctrl-group record-group">
+          <button id="record-btn" class="ctrl-btn" title="Start recording" aria-label="Start recording">&#9679; Record</button>
+          <button id="playback-btn" class="ctrl-btn" title="Play recording" aria-label="Play recording" disabled>&#9654; Play</button>
+          <button id="clear-btn" class="ctrl-btn" title="Clear recording" aria-label="Clear recording" disabled>&#10005; Clear</button>
+          <span id="record-status" class="status-msg" aria-live="polite"></span>
+        </div>
+        <div class="ctrl-group volume-group">
+          <label for="volume-slider" class="vol-label">Vol</label>
+          <input type="range" id="volume-slider" min="0" max="100" value="70" aria-label="Volume">
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p class="key-hints"></p>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
